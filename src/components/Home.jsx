@@ -4,18 +4,24 @@ import '../styles/Home.css';
 import leaf1 from '../assets/leaf1.png';
 import leaf2 from '../assets/leaf2.png';
 import ripple from '../assets/ripple.svg';
+import Resume from '../assets/resume.pdf';
 
 export default function Home() {
   const [startLeaf, setStartLeaf] = useState(false);
   const [showText, setShowText] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => setStartLeaf(true), 1000);
-    setTimeout(() => setShowText(true), 2500);
+    const leafTimer = setTimeout(() => setStartLeaf(true), 1000);
+    const textTimer = setTimeout(() => setShowText(true), 2500);
+
+    return () => {
+      clearTimeout(leafTimer);
+      clearTimeout(textTimer);
+    };
   }, []);
 
   return (
-    <div className="hero">
+    <div className="hero" id="home">
       <header className="hero-header">
         <div className="logo-box">SB</div>
         <nav className="nav-links">
@@ -28,7 +34,12 @@ export default function Home() {
 
       {/* Background Leaves */}
       {[leaf1, leaf2, leaf1, leaf2, leaf1, leaf2].map((leaf, i) => (
-        <img key={i} src={leaf} className={`bg-leaf leaf${i + 1}`} alt="leaf" />
+        <img
+          key={i}
+          src={leaf}
+          className={`bg-leaf leaf${i + 1}`}
+          alt="leaf"
+        />
       ))}
 
       {/* Falling Leaf Animation */}
@@ -68,7 +79,15 @@ export default function Home() {
         >
           <h1>Sanya Bansal</h1>
           <p>// portfolio 2026 //</p>
-          <button className="resume-btn">RESUME</button>
+
+          <a
+            href={Resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="resume-btn"
+          >
+            RESUME
+          </a>
         </motion.div>
       )}
     </div>

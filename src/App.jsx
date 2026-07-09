@@ -5,7 +5,6 @@ import Home from './components/Home';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Footer from './components/Footer';
-import ProjectsDetail from './components/ProjectsDetail'; // ✅ ADD THIS LINE
 import topography from './assets/topography.svg';
 
 function App() {
@@ -36,9 +35,7 @@ function App() {
               </>
             }
           />
-
-          {/* Detail Pages */}
-          <Route path="/projects/:id" element={<ProjectsDetail />} />
+         
         </Routes>
       </div>
     </Router>

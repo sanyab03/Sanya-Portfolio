@@ -6,7 +6,9 @@
   overflow: hidden;
   font-family: inherit;
 }
-
+a{
+  text-decoration: none;
+}
 .hero-header {
   position: absolute;
   top: 20px;

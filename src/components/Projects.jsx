@@ -1,67 +1,64 @@
 import React from 'react';
 import '../styles/Projects.css';
-import FoodWaste from '../assets/foodfolio.png'; 
-import Ai from '../assets/snapsummary.png'; 
+import FoodWaste from '../assets/foodfolio.png';
 import { FaArrowRight } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
 
 const projectData = [
   {
-    id:'foodfolio',
+    id: 'foodfolio',
     heading: 'F O O D\nW A S T E\nM A N A G E M E N T\nP L A T F O R M',
     description:
       'Foodfolio streamlines food management with surplus donations, inventory tracking, recipe organization, and meal planning, promoting efficiency, reducing waste, and sustainability.',
     image: FoodWaste,
-    link: 'https://food-folio.vercel.app/',
+    link: 'https://foodfolioo.vercel.app/',
   },
-  { id:'ai-summarizer',
-    heading: 'A I\nS U M M A R I Z E R',
+  {
+    id: 'bugsense-ai',
+    heading: 'B U G\nS E N S E\nA I',
     description:
-      'SnapSummary instantly generates concise summaries of any article or webpage, helping you grasp key insights in seconds. Just paste a link, and get the gist fast, clear, and effortless.',
-    image: Ai,
-    link: 'https://snapsummary-six.vercel.app/',
+      'BugSense AI helps developers report, track, and manage bugs more efficiently with AI-powered analysis and smart suggestions. Simplify bug management and resolve issues faster.',
   },
 ];
 
 export default function Projects() {
-  const displayedProjects = projectData;
-
   return (
     <section className="projects-section" id="projects">
       <h2 className="projects-section-title">Projects</h2>
-      
-      {displayedProjects.map((project, index) => (
-        <div className="project-item" key={index}>
-          <div className="projects-content">
-            {project.title && <p className="section-label">{project.title}</p>}
 
+      {projectData.map((project) => (
+        <div className="project-item" key={project.id}>
+          <div className="projects-content">
             <h1 className="project-heading">
               {project.heading.split('\n').map((line, i) => (
                 <div key={i}>{line}</div>
               ))}
             </h1>
 
-            <p className="project-description">{project.description}</p>
-
-            <Link to={`/projects/${project.id}`} className="learn-more">
-            Learn more <span>&gt;&gt;</span>
-             </Link>
-
+            <p className="project-description">
+              {project.description}
+            </p>
           </div>
 
-          <div className="projects-image-wrapper">
-            <a 
-              href={project.link} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="arrow-circle"
-            >
-              <FaArrowRight />
-            </a>
-            <div className="project-image-card">
-              <img src={project.image} alt="project preview" />
+          {(project.image || project.link) && (
+            <div className="projects-image-wrapper">
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="arrow-circle"
+                >
+                  <FaArrowRight />
+                </a>
+              )}
+
+              {project.image && (
+                <div className="project-image-card">
+                  <img src={project.image} alt="project preview" />
+                </div>
+              )}
             </div>
-          </div>
+          )}
         </div>
       ))}
     </section>
