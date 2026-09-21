@@ -5,7 +5,9 @@ import Home from './components/Home';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Footer from './components/Footer';
-import topography from './assets/topography.svg';
+// import topography from './assets/topography.svg';
+import Skills from './components/Skills';
+
 
 function App() {
   return (
@@ -21,7 +23,6 @@ function App() {
                 <div
                   className="shared-background-wrapper"
                   style={{
-                    backgroundImage: `url(${topography})`,
                     backgroundRepeat: 'repeat',
                     backgroundSize: '54rem',
                     backgroundColor: '#101010ff',
@@ -30,6 +31,7 @@ function App() {
                 >
                   <Experience />
                   <Projects />
+                  <Skills />
                 </div>
                 <Footer />
               </>

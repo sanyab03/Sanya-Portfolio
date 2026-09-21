@@ -1,95 +1,116 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import Resume from '../assets/SanyaResume.pdf';
+import ProfileImage from '../assets/profile.jpeg';
 import '../styles/Home.css';
-import leaf1 from '../assets/leaf1.png';
-import leaf2 from '../assets/leaf2.png';
-import ripple from '../assets/ripple.svg';
-import Resume from '../assets/resume.pdf';
 
 export default function Home() {
-  const [startLeaf, setStartLeaf] = useState(false);
-  const [showText, setShowText] = useState(false);
-
-  useEffect(() => {
-    const leafTimer = setTimeout(() => setStartLeaf(true), 1000);
-    const textTimer = setTimeout(() => setShowText(true), 2500);
-
-    return () => {
-      clearTimeout(leafTimer);
-      clearTimeout(textTimer);
-    };
-  }, []);
-
   return (
-    <div className="hero" id="home">
-      <header className="hero-header">
-        <div className="logo-box">SB</div>
-        <nav className="nav-links">
-          <a href="#home">SanyaBansal</a>
-          <a href="#projects">Projects</a>
+    <section className="hero" id="home">
+
+      {/* NAVBAR */}
+
+      <nav className="hero-nav">
+        <a href="#home" className="logo">
+          SB<span>.</span>
+        </a>
+
+        <div className="nav-links">
+          <a href="#about">About</a>
           <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
-        </nav>
-      </header>
+        </div>
+      </nav>
 
-      {/* Background Leaves */}
-      {[leaf1, leaf2, leaf1, leaf2, leaf1, leaf2].map((leaf, i) => (
-        <img
-          key={i}
-          src={leaf}
-          className={`bg-leaf leaf${i + 1}`}
-          alt="leaf"
-        />
-      ))}
+      {/* HERO */}
 
-      {/* Falling Leaf Animation */}
-      {startLeaf && (
-        <motion.img
-          src={leaf1}
-          alt="falling leaf"
-          className="falling-leaf"
-          initial={{ y: -200, opacity: 0, rotate: -30 }}
-          animate={{ y: '100vh', opacity: 1, rotate: 40 }}
-          transition={{ duration: 1.5, ease: 'easeInOut' }}
-        />
-      )}
+      <div className="hero-content">
 
-      {/* Ripple Animation */}
-      <AnimatePresence>
-        {showText && (
-          <motion.img
-            src={ripple}
-            alt="ripple"
-            className="ripple"
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: [0.8, 1.3, 1], opacity: [0, 1, 0.8] }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.8, ease: 'easeInOut' }}
-          />
-        )}
-      </AnimatePresence>
+        <div className="hero-text">
 
-      {/* Hero Text */}
-      {showText && (
-        <motion.div
-          className="hero-content"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          <h1>Sanya Bansal</h1>
-          <p>// portfolio 2026 //</p>
+          <div className="hero-intro">
+            <span className="hero-line"></span>
+            <p>SOFTWARE ENGINEER</p>
+          </div>
 
+          <h1>
+            Sanya
+            <br />
+            Bansal<span>.</span>
+          </h1>
+
+          <p className="hero-description">
+            I build practical web applications and
+            <br />
+            AI-powered products.
+          </p>
+
+          <div className="hero-buttons">
+            <a href="#projects" className="primary-btn">
+              View my work
+              <span>↗</span>
+            </a>
+
+            <a
+              href={Resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="secondary-btn"
+            >
+              Resume
+              <span>↗</span>
+            </a>
+          </div>
+
+        </div>
+
+        {/* PROFILE IMAGE */}
+
+        <div className="hero-image-area">
+          <div className="hero-image-number">
+            <span>01</span>
+            <span>PROFILE</span>
+          </div>
+
+          <div className="hero-image-frame">
+            <img
+              src={ProfileImage}
+              alt="Sanya Bansal"
+            />
+          </div>
+
+          <div className="hero-image-caption">
+            <span>Based in</span>
+            <strong>New Delhi, India</strong>
+          </div>
+        </div>
+
+      </div>
+
+      {/* BOTTOM */}
+
+      <div className="hero-bottom">
+        <span>Currently @ Amdocs</span>
+
+        <div className="social-links">
           <a
-            href={Resume}
+            href="https://github.com/sanyab03"
             target="_blank"
             rel="noopener noreferrer"
-            className="resume-btn"
           >
-            RESUME
+            GitHub ↗
           </a>
-        </motion.div>
-      )}
-    </div>
+
+          <a
+            href="https://www.linkedin.com/in/sanyab03/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+
+    </section>
   );
 }

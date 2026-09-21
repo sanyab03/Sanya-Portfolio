@@ -1,66 +1,112 @@
 import React from 'react';
 import '../styles/Projects.css';
 import FoodWaste from '../assets/foodfolio.png';
-import { FaArrowRight } from 'react-icons/fa';
+import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
+
 
 const projectData = [
   {
     id: 'foodfolio',
-    heading: 'F O O D\nW A S T E\nM A N A G E M E N T\nP L A T F O R M',
+    number: '02',
+    title: 'FoodFolio',
+    subtitle: 'Food Waste Reduction Platform',
     description:
-      'Foodfolio streamlines food management with surplus donations, inventory tracking, recipe organization, and meal planning, promoting efficiency, reducing waste, and sustainability.',
+      'What started as a simple food-management idea became a platform for tracking inventory, finding recipes from available ingredients, and connecting surplus food with donation workflows.',
+    stack: 'JavaScript · React · REST APIs · HTML5 · CSS3',
     image: FoodWaste,
     link: 'https://foodfolioo.vercel.app/',
+    github: 'https://github.com/sanyab03/FoodFolio',
   },
   {
     id: 'bugsense-ai',
-    heading: 'B U G\nS E N S E\nA I',
+    number: '01',
+    title: 'BugSense AI',
+    subtitle: 'AI-Powered Bug Tracking & Reproduction System',
     description:
-      'BugSense AI helps developers report, track, and manage bugs more efficiently with AI-powered analysis and smart suggestions. Simplify bug management and resolve issues faster.',
+      'A developer-focused tool that turns messy bug reports into structured technical analysis helping surface reproduction steps, possible root causes, and suggested fixes with AI.',
+    stack: 'Java · Spring Boot · MySQL · OpenAI API · REST APIs',
+    github: 'https://github.com/sanyab03/bugsense-ai',
   },
 ];
 
-export default function Projects() {
-  return (
-    <section className="projects-section" id="projects">
-      <h2 className="projects-section-title">Projects</h2>
 
-      {projectData.map((project) => (
-        <div className="project-item" key={project.id}>
-          <div className="projects-content">
-            <h1 className="project-heading">
-              {project.heading.split('\n').map((line, i) => (
-                <div key={i}>{line}</div>
-              ))}
-            </h1>
+export default function Projects() {
+return ( <section className="projects-section" id="projects"> <div className="projects-header"> <span className="section-number">03</span>
+
+    <div>
+      <p className="projects-eyebrow">Selected work</p>
+      <h2 className="projects-section-title">Projects</h2>
+    </div>
+  </div>
+
+  <div className="projects-list">
+    {projectData.map((project) => (
+      <article className="project-item" key={project.id}>
+        <div className="project-number">
+          {project.number}
+        </div>
+
+        <div className="project-main">
+          <div className="project-info">
+            <p className="project-subtitle">
+              {project.subtitle}
+            </p>
+
+            <h3 className="project-title">
+              {project.title}
+            </h3>
 
             <p className="project-description">
               {project.description}
             </p>
-          </div>
 
-          {(project.image || project.link) && (
-            <div className="projects-image-wrapper">
+            <p className="project-stack">
+              {project.stack}
+            </p>
+
+            <div className="project-links">
               {project.link && (
                 <a
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="arrow-circle"
+                  className="project-link"
                 >
-                  <FaArrowRight />
+                  View project
+                  <FaArrowUpRightFromSquare />
                 </a>
               )}
 
-              {project.image && (
-                <div className="project-image-card">
-                  <img src={project.image} alt="project preview" />
-                </div>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link project-link-secondary"
+                >
+                  GitHub
+                  <FaArrowUpRightFromSquare />
+                </a>
               )}
+            </div>
+          </div>
+
+          {project.image && (
+            <div className="project-image-wrapper">
+              <div className="project-image-card">
+                <img
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                />
+              </div>
             </div>
           )}
         </div>
-      ))}
-    </section>
-  );
+      </article>
+    ))}
+  </div>
+</section>
+
+
+);
 }

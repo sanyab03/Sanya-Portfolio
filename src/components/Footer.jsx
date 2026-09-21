@@ -1,47 +1,129 @@
 import React from 'react';
 import '../styles/Footer.css';
-import { FaEnvelope, FaLinkedin, FaDribbble, FaGithub } from 'react-icons/fa';
-import profileImage from '../assets/profile.png';
+import {
+  FaArrowUpRightFromSquare,
+  FaArrowUp,
+  FaEnvelope,
+  FaLinkedinIn,
+  FaGithub,
+} from 'react-icons/fa6';
+import Resume from '../assets/SanyaResume.pdf';
 
 export default function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
+
   return (
-    <footer className="custom-footer" id='contact'>
-      <div className="footer-section footer-left">
-        <img src={profileImage} alt="Profile" className="footer-image" />
-      </div>
+    <footer className="custom-footer" id="contact">
+      {/* Header */}
+      <div className="footer-top">
+        <div className="footer-section-number">
+          <span>05</span>
+          <p>Get in touch</p>
+        </div>
 
-      <div className="footer-section footer-about">
-        <h2>About</h2>
-        <p>
-          Hi, I'm Sanya, a Software Developer with nearly a year of industry experience. I enjoy solving real world problems through software. I'm particularly interested in working with Java, React, MySQL, and Linux, and I'm excited to continue growing as a software engineer.
+        <p className="footer-availability">
+          Open to opportunities
         </p>
-        <p>Currently open to Software Developer opportunities.</p>
-        <button className="resume-button">VIEW RESUME</button>
       </div>
 
-      <div className="footer-section footer-contact">
-        <h2>Contact</h2>
-        <p>Have an opportunity or idea? I'd love to hear from you.</p>
+      {/* Main Contact */}
+      <div className="footer-main">
+        <div className="footer-content">
+          <p className="footer-eyebrow">
+            Let's work together
+          </p>
 
-        <div className="contact-item">
-          <FaEnvelope />
-          <a href="mailto:sanya.bansal.bbb@gmail.com">sanya.bansal.bbb@gmail.com</a>
+          <h2 className="footer-title">
+            Have something
+            <br />
+            <span>interesting?</span>
+          </h2>
+
+          <p className="footer-description">
+            Whether it's a software engineering opportunity,
+            a collaboration, or simply an interesting idea, 
+            I'd love to hear from you.
+          </p>
+
+          <a
+            href="mailto:sanya.bansal.bbb@gmail.com"
+            className="footer-email"
+          >
+            <span>sanya.bansal.bbb@gmail.com</span>
+            <FaArrowUpRightFromSquare />
+          </a>
+
+          <div className="footer-actions">
+            <a
+              href={Resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-resume"
+            >
+              View Resume
+              <FaArrowUpRightFromSquare />
+            </a>
+          </div>
         </div>
+      </div>
 
-        <div className="contact-item">
-          <FaLinkedin />
-          <a href="https://www.linkedin.com/in/sanyab03/" target="_blank" rel="noopener noreferrer">
-            linkedin.com/in/sanyab03
+      {/* Social Links */}
+      <div className="footer-social-section">
+        <p className="footer-social-label">
+          Find me online
+        </p>
+
+        <div className="footer-socials">
+          <a
+            href="https://www.linkedin.com/in/sanyab03/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>LinkedIn</span>
+            <FaLinkedinIn />
+          </a>
+
+          <a
+            href="https://github.com/sanyab03"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>GitHub</span>
+            <FaGithub />
+          </a>
+
+          <a href="mailto:sanya.bansal.bbb@gmail.com">
+            <span>Email</span>
+            <FaEnvelope />
           </a>
         </div>
+      </div>
 
-        <div className="contact-item">
-          <FaGithub />
-          <a href="https://github.com/sanyab03" target="_blank" rel="noopener noreferrer">
-            github.com/sanyab03
-          </a>
-        </div>
+      {/* Bottom */}
+      <div className="footer-bottom">
+        <p>
+          © {new Date().getFullYear()} Sanya Bansal
+        </p>
+
+        <p className="footer-built">
+          Designed & built with intention.
+        </p>
+
+        <button
+          className="back-to-top"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+        >
+          <span>Back to top</span>
+          <FaArrowUp />
+        </button>
       </div>
     </footer>
   );
 }
+
