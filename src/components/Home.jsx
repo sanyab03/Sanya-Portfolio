@@ -1,116 +1,89 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Resume from '../assets/SanyaResume.pdf';
 import ProfileImage from '../assets/profile.jpeg';
+import Pond from './Pond';
 import '../styles/Home.css';
 
 export default function Home() {
+  const [touched, setTouched] = useState(false);
+
   return (
-    <section className="hero" id="home">
+    <section
+      className="hero"
+      id="home"
+      onPointerDown={() => setTouched(true)}
+    >
+      <Pond koi={5} pads />
 
-      {/* NAVBAR */}
-
-      <nav className="hero-nav">
-        <a href="#home" className="logo">
-          SB<span>.</span>
+      <header className="hero-nav">
+        <a href="#home" className="logo" aria-label="Sanya Bansal, back to top">
+          SB<span className="logo-dot" />
         </a>
 
-        <div className="nav-links">
-          <a href="#about">About</a>
+        <nav className="nav-links" aria-label="Sections">
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      {/* HERO */}
-
-      <div className="hero-content">
-
+      <div className="hero-main">
         <div className="hero-text">
-
-          <div className="hero-intro">
-            <span className="hero-line"></span>
-            <p>SOFTWARE ENGINEER</p>
-          </div>
-
-          <h1>
-            Sanya
-            <br />
-            Bansal<span>.</span>
+          <h1 className="hero-name">
+            <span>Sanya</span>
+            <span>Bansal</span>
           </h1>
 
-          <p className="hero-description">
-            I build practical web applications and
-            <br />
-            AI-powered products.
+          <p className="hero-lede">
+            I build practical web applications and AI-powered products.
           </p>
 
-          <div className="hero-buttons">
-            <a href="#projects" className="primary-btn">
+          <div className="hero-actions">
+            <a href="#projects" className="btn btn-solid">
               View my work
-              <span>↗</span>
             </a>
-
             <a
               href={Resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="secondary-btn"
+              className="btn btn-line"
             >
               Resume
-              <span>↗</span>
             </a>
           </div>
-
         </div>
 
-        {/* PROFILE IMAGE */}
-
-        <div className="hero-image-area">
-          <div className="hero-image-number">
-            <span>01</span>
-            <span>PROFILE</span>
-          </div>
-
-          <div className="hero-image-frame">
-            <img
-              src={ProfileImage}
-              alt="Sanya Bansal"
-            />
-          </div>
-
-          <div className="hero-image-caption">
-            <span>Based in</span>
-            <strong>New Delhi, India</strong>
-          </div>
-        </div>
-
+        <figure className="hero-portrait">
+          <img src={ProfileImage} alt="Sanya Bansal" />
+          <figcaption>Based in New Delhi</figcaption>
+        </figure>
       </div>
 
-      {/* BOTTOM */}
-
       <div className="hero-bottom">
-        <span>Currently @ Amdocs</span>
+        <p className="hero-status">Currently at Amdocs</p>
 
-        <div className="social-links">
+        <p className={`hero-hint${touched ? ' is-hidden' : ''}`}>
+          Tap the water
+        </p>
+
+        <div className="hero-social">
           <a
             href="https://github.com/sanyab03"
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub ↗
+            GitHub
           </a>
-
           <a
             href="https://www.linkedin.com/in/sanyab03/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            LinkedIn ↗
+            LinkedIn
           </a>
         </div>
       </div>
-
     </section>
   );
 }

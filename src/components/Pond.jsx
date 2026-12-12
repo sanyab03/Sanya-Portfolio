@@ -1,0 +1,390 @@
+import { useEffect, useRef } from 'react';
+
+/*
+  A small koi pond drawn on a canvas that fills its parent element.
+  - Koi wander, and swim over to wherever the pointer moves.
+  - Moving or tapping makes ripples.
+  - Pauses when scrolled off screen; draws one still frame for reduced motion.
+*/
+
+const TAU = Math.PI * 2;
+const SEGMENTS = 16;
+const WIDTHS = [6, 9, 10.5, 11, 10.5, 9.5, 8.5, 7.5, 6.5, 5.5, 4.5, 3.6, 2.8, 2.2, 1.8, 1.4];
+const BODY = '#F3F1E6';
+const MARKS = ['#FF6B3D', '#F6B02A', '#FF6B3D'];
+const PADS = [
+  { fx: 0.03, fy: 0.15, r: 40 },
+  { fx: 0.97, fy: 0.2, r: 54 },
+  { fx: 0.62, fy: 0.08, r: 30 },
+  { fx: 0.56, fy: 0.72, r: 36 },
+];
+
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const wrap = (a) => {
+  while (a > Math.PI) a -= TAU;
+  while (a < -Math.PI) a += TAU;
+  return a;
+};
+
+function makeKoi(w, h) {
+  const x = rand(w * 0.1, w * 0.9);
+  const y = rand(h * 0.15, h * 0.85);
+  const angle = rand(0, TAU);
+  return {
+    angle,
+    wander: 0,
+    speed: rand(34, 52),
+    phase: rand(0, TAU),
+    scale: rand(0.85, 1.15),
+    swim: 1,
+    segs: Array.from({ length: SEGMENTS }, (_, i) => ({
+      x: x - Math.cos(angle) * i * 8,
+      y: y - Math.sin(angle) * i * 8,
+    })),
+    patches: Array.from({ length: 3 + Math.floor(Math.random() * 3) }, () => ({
+      seg: 1 + Math.floor(Math.random() * 8),
+      off: rand(-0.5, 0.5),
+      size: rand(0.9, 1.6),
+      color: MARKS[Math.floor(Math.random() * MARKS.length)],
+    })),
+  };
+}
+
+// Smooth closed path through a list of points using quadratic midpoints.
+function smoothPath(points) {
+  const path = new Path2D();
+  const n = points.length;
+  path.moveTo((points[0].x + points[n - 1].x) / 2, (points[0].y + points[n - 1].y) / 2);
+  for (let i = 0; i < n; i++) {
+    const p = points[i];
+    const q = points[(i + 1) % n];
+    path.quadraticCurveTo(p.x, p.y, (p.x + q.x) / 2, (p.y + q.y) / 2);
+  }
+  path.closePath();
+  return path;
+}
+
+function drawKoi(ctx, k, time, s) {
+  const sc = s * k.scale;
+  const n = SEGMENTS;
+  const pts = [];
+
+  for (let i = 0; i < n; i++) {
+    const prev = k.segs[Math.max(i - 1, 0)];
+    const next = k.segs[Math.min(i + 1, n - 1)];
+    let dx = prev.x - next.x;
+    let dy = prev.y - next.y;
+    const len = Math.hypot(dx, dy) || 1;
+    dx /= len;
+    dy /= len;
+    const nx = -dy;
+    const ny = dx;
+    const wig = Math.sin(time * 6 - i * 0.55 + k.phase) * (i / n) * sc * 3.4 * k.swim;
+    pts.push({
+      x: k.segs[i].x + nx * wig,
+      y: k.segs[i].y + ny * wig,
+      nx,
+      ny,
+      dx,
+      dy,
+      w: WIDTHS[i] * sc,
+    });
+  }
+
+  const head = pts[0];
+  const outline = [{ x: head.x + head.dx * head.w * 0.95, y: head.y + head.dy * head.w * 0.95 }];
+  pts.forEach((p) => outline.push({ x: p.x + p.nx * p.w, y: p.y + p.ny * p.w }));
+  for (let i = n - 1; i >= 0; i--) {
+    const p = pts[i];
+    outline.push({ x: p.x - p.nx * p.w, y: p.y - p.ny * p.w });
+  }
+  const body = smoothPath(outline);
+
+  // Shadow on the pond floor
+  ctx.save();
+  ctx.translate(12 * s, 16 * s);
+  ctx.fillStyle = 'rgba(2, 12, 14, 0.28)';
+  ctx.fill(body);
+  ctx.restore();
+
+  // Tail fin
+  const t = pts[n - 1];
+  const bx = -t.dx;
+  const by = -t.dy;
+  const sway = Math.sin(time * 6 - n * 0.55 + k.phase) * sc * 5;
+  const at = (back, side) => [t.x + bx * back * sc + t.nx * side, t.y + by * back * sc + t.ny * side];
+  ctx.fillStyle = 'rgba(243, 241, 230, 0.55)';
+  ctx.beginPath();
+  ctx.moveTo(t.x, t.y);
+  ctx.bezierCurveTo(...at(6, 7 * sc), ...at(13, 10 * sc + sway), ...at(20, 5 * sc + sway));
+  ctx.lineTo(...at(15, sway * 0.6));
+  ctx.lineTo(...at(20, -(5 * sc - sway)));
+  ctx.bezierCurveTo(...at(13, -(10 * sc - sway)), ...at(6, -7 * sc), t.x, t.y);
+  ctx.fill();
+
+  // Pectoral fins
+  const heading = Math.atan2(head.dy, head.dx);
+  const base = pts[3];
+  [1, -1].forEach((side) => {
+    const a = heading + side * (2.3 + Math.sin(time * 3 + k.phase + side) * 0.18);
+    const fl = 11 * sc;
+    const cx = base.x + base.nx * side * base.w * 0.85 + Math.cos(a) * fl * 0.5;
+    const cy = base.y + base.ny * side * base.w * 0.85 + Math.sin(a) * fl * 0.5;
+    ctx.fillStyle = 'rgba(243, 241, 230, 0.5)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, fl * 0.5, fl * 0.22, a, 0, TAU);
+    ctx.fill();
+  });
+
+  // Body and markings
+  ctx.fillStyle = BODY;
+  ctx.fill(body);
+  ctx.save();
+  ctx.clip(body);
+  k.patches.forEach((m) => {
+    const p = pts[m.seg];
+    ctx.fillStyle = m.color;
+    ctx.beginPath();
+    ctx.ellipse(
+      p.x + p.nx * p.w * m.off,
+      p.y + p.ny * p.w * m.off,
+      p.w * m.size * 0.95,
+      p.w * m.size * 0.75,
+      Math.atan2(p.dy, p.dx),
+      0,
+      TAU
+    );
+    ctx.fill();
+  });
+  ctx.restore();
+
+  // Eyes
+  ctx.fillStyle = '#0A2326';
+  [1, -1].forEach((side) => {
+    ctx.beginPath();
+    ctx.arc(
+      head.x + head.nx * side * head.w * 0.78 + head.dx * head.w * 0.2,
+      head.y + head.ny * side * head.w * 0.78 + head.dy * head.w * 0.2,
+      1.4 * sc,
+      0,
+      TAU
+    );
+    ctx.fill();
+  });
+}
+
+function drawPad(ctx, x, y, r, rot) {
+  ctx.save();
+  ctx.translate(x + r * 0.12, y + r * 0.16);
+  ctx.fillStyle = 'rgba(2, 12, 14, 0.25)';
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.arc(0, 0, r, rot + 0.28, rot + TAU - 0.28);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = '#1F5E4D';
+  ctx.strokeStyle = 'rgba(141, 195, 167, 0.35)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.arc(0, 0, r, rot + 0.28, rot + TAU - 0.28);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(141, 195, 167, 0.22)';
+  for (let i = 0; i < 7; i++) {
+    const a = rot + 0.6 + i * 0.85;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(a) * r * 0.9, Math.sin(a) * r * 0.9);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+export default function Pond({ koi = 5, pads = true }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const host = canvas.parentElement;
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let w = 0;
+    let h = 0;
+    let s = 1;
+    let raf = 0;
+    let visible = true;
+    let last = performance.now();
+    let time = 0;
+    let fish = [];
+    let ripples = [];
+    let lastRipple = { x: -999, y: -999, t: 0 };
+    const target = { x: 0, y: 0, until: 0 };
+
+    const resize = () => {
+      const rect = host.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = rect.width;
+      h = rect.height;
+      s = clamp(w / 1000, 0.8, 1.4);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = w < 600 ? Math.max(2, Math.ceil(koi * 0.6)) : koi;
+      while (fish.length < count) fish.push(makeKoi(w, h));
+      fish = fish.slice(0, count);
+      if (reduce) render(performance.now());
+    };
+
+    const addRipple = (x, y, max, dur) => ripples.push({ x, y, max, dur, born: performance.now() });
+
+    const update = (dt, now) => {
+      const spacing = 8 * s;
+      const active = now < target.until;
+      fish.forEach((k) => {
+        const head = k.segs[0];
+        k.wander = clamp(k.wander + rand(-1, 1) * dt * 2, -0.8, 0.8);
+        let desired = k.angle + k.wander;
+        let turn = 1.6;
+        let boost = 1;
+        const m = 90 * s;
+        if (head.x < m || head.x > w - m || head.y < m || head.y > h - m) {
+          desired = Math.atan2(h / 2 - head.y, w / 2 - head.x);
+          turn = 2.4;
+        } else if (active) {
+          const dx = target.x - head.x;
+          const dy = target.y - head.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 520) {
+            const ta = Math.atan2(dy, dx);
+            desired = d < 90 * s ? ta + 1.3 : ta;
+            turn = 2.2;
+            boost = 1.3;
+          }
+        }
+        k.angle += clamp(wrap(desired - k.angle), -turn * dt, turn * dt);
+        head.x += Math.cos(k.angle) * k.speed * boost * s * dt;
+        head.y += Math.sin(k.angle) * k.speed * boost * s * dt;
+        for (let i = 1; i < SEGMENTS; i++) {
+          const a = k.segs[i - 1];
+          const b = k.segs[i];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          b.x = a.x - (dx / dist) * spacing * k.scale;
+          b.y = a.y - (dy / dist) * spacing * k.scale;
+        }
+        k.swim = 0.7 + (k.speed * boost) / 70;
+      });
+    };
+
+    const render = (now) => {
+      ctx.clearRect(0, 0, w, h);
+      fish.forEach((k) => drawKoi(ctx, k, time, s));
+      if (pads) {
+        PADS.forEach((p, i) => {
+          const r = p.r * clamp(s, 0.8, 1.2);
+          drawPad(
+            ctx,
+            p.fx * w + Math.sin(time * 0.15 + i) * 6,
+            p.fy * h + Math.cos(time * 0.12 + i * 2) * 5,
+            r,
+            i * 1.7 + Math.sin(time * 0.05 + i) * 0.2
+          );
+        });
+      }
+      ripples = ripples.filter((r) => now - r.born < r.dur);
+      ripples.forEach((r) => {
+        const age = (now - r.born) / r.dur;
+        const rad = age * r.max;
+        const alpha = Math.pow(1 - age, 1.6) * 0.4;
+        [1, 0.7, 0.42].forEach((f) => {
+          const rr = rad * f;
+          if (rr < 1) return;
+          ctx.strokeStyle = `rgba(232, 240, 231, ${alpha * (0.5 + f * 0.5)})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, rr, 0, TAU);
+          ctx.stroke();
+        });
+      });
+    };
+
+    const frame = (now) => {
+      raf = requestAnimationFrame(frame);
+      if (!visible) {
+        last = now;
+        return;
+      }
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      time += dt;
+      update(dt, now);
+      render(now);
+    };
+
+    const local = (e) => {
+      const rect = host.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    };
+
+    const onMove = (e) => {
+      const { x, y } = local(e);
+      const now = performance.now();
+      target.x = x;
+      target.y = y;
+      target.until = now + 2500;
+      if (now - lastRipple.t > 140 && Math.hypot(x - lastRipple.x, y - lastRipple.y) > 36) {
+        addRipple(x, y, 70, 1100);
+        lastRipple = { x, y, t: now };
+      }
+    };
+
+    const onDown = (e) => {
+      const { x, y } = local(e);
+      const now = performance.now();
+      target.x = x;
+      target.y = y;
+      target.until = now + 4000;
+      addRipple(x, y, 190, 1900);
+      lastRipple = { x, y, t: now };
+    };
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(host);
+
+    if (reduce) {
+      for (let i = 0; i < 150; i++) update(1 / 30, 0);
+      render(performance.now());
+    } else {
+      const io = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+      });
+      io.observe(host);
+      host.addEventListener('pointermove', onMove, { passive: true });
+      host.addEventListener('pointerdown', onDown, { passive: true });
+      raf = requestAnimationFrame(frame);
+      canvas._cleanup = () => {
+        io.disconnect();
+        host.removeEventListener('pointermove', onMove);
+        host.removeEventListener('pointerdown', onDown);
+      };
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      if (canvas._cleanup) canvas._cleanup();
+    };
+  }, [koi, pads]);
+
+  return <canvas ref={canvasRef} className="pond" aria-hidden="true" />;
+}
