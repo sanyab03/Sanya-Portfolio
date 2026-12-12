@@ -1,21 +1,16 @@
 import React from 'react';
 import '../styles/Skills.css';
+import { joinList } from '../utils';
 
 const skillGroups = [
-  {
-    title: 'Languages',
-    skills: ['Java', 'SQL', 'JavaScript', 'TypeScript'],
-  },
+  { title: 'Languages', skills: ['Java', 'SQL', 'JavaScript', 'TypeScript'] },
   {
     title: 'Frontend',
     skills: ['React', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
   },
+  { title: 'Databases', skills: ['MySQL', 'Oracle SQL'] },
   {
-    title: 'Databases',
-    skills: ['MySQL', 'Oracle SQL'],
-  },
-  {
-    title: 'APIs & AI',
+    title: 'APIs and AI',
     skills: [
       'REST APIs',
       'OpenAI API',
@@ -24,50 +19,37 @@ const skillGroups = [
     ],
   },
   {
-    title: 'Developer Tools',
-    skills: [
-      'Git',
-      'GitHub',
-      'Linux',
-      'IntelliJ IDEA',
-      'VS Code',
-      'Cursor',
-    ],
+    title: 'Developer tools',
+    skills: ['Git', 'GitHub', 'Linux', 'IntelliJ IDEA', 'VS Code', 'Cursor'],
   },
 ];
 
 export default function Skills() {
   return (
-    <section className="skills-section" id="skills">
-      <div className="skills-header">
-        <span className="section-number">04</span>
+    <section className="skills" id="skills">
+      <svg
+        className="shore shore--from-light"
+        viewBox="0 0 1440 60"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 0H1440V26C1300 52 1180 6 960 30S560 58 360 28 120 8 0 32Z"
+          fill="#e8f0e7"
+        />
+      </svg>
 
-        <div>
-          <p className="skills-eyebrow">What I work with</p>
-          <h2 className="skills-section-title">Skills</h2>
-        </div>
-      </div>
+      <div className="wrap skills-grid">
+        <h2 className="section-title">Skills</h2>
 
-      <div className="skills-list">
-        {skillGroups.map((group, index) => (
-          <div className="skills-row" key={group.title}>
-            <div className="skills-category">
-              <span className="skills-index">
-                0{index + 1}
-              </span>
-
-              <h3>{group.title}</h3>
+        <dl className="skills-list">
+          {skillGroups.map((group) => (
+            <div className="skills-row" key={group.title}>
+              <dt>{group.title}</dt>
+              <dd>{joinList(group.skills)}.</dd>
             </div>
-
-            <div className="skills-items">
-              {group.skills.map((skill) => (
-                <span className="skill-item" key={skill}>
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -1,9 +1,108 @@
+/* =================================
+   Pond palette
+   deep / abyss  : the water at night
+   reed          : lines and dividers in the water
+   mist          : lily-white, used for text and the light section
+   koi / marigold: the two oranges on the fish
+================================= */
+:root {
+  --abyss: #061719;
+  --deep: #0a2326;
+  --water: #0f3236;
+  --reed: #1d4a49;
+  --reed-bright: #3a7a6e;
+  --jade: #8dc3a7;
+  --mist: #e8f0e7;
+  --mist-dim: #a9bdb3;
+  --koi: #ff6b3d;
+  --koi-deep: #b93a10;
+  --marigold: #f6b02a;
+  --ink: #0c2427;
+  --ink-dim: #3e5953;
+
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --text: 'Newsreader', Georgia, serif;
+
+  --gutter: clamp(20px, 5vw, 64px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
+  background: var(--deep);
 }
+
 body {
-  padding: 0;
   margin: 0;
-  font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--deep);
+  color: var(--mist);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--marigold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(1240px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'wdth' 85;
+}
+
+/* Shore line: a wavy edge between dark and light sections */
+.shore {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: clamp(28px, 4vw, 56px);
+  display: block;
+  pointer-events: none;
+}
+
+.pond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
