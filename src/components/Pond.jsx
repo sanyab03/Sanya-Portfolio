@@ -8,10 +8,11 @@ import { useEffect, useRef } from 'react';
 */
 
 const TAU = Math.PI * 2;
+const MAX_BEND = 0.13; // max angle between neighbouring body segments
 const SEGMENTS = 11;
 const WIDTHS = [7.5, 11.5, 14, 15, 14.5, 13, 11, 8.5, 6, 4.2, 3];
-const BODY = '#F3F1E6';
-const MARKS = ['#FF6B3D', '#F6B02A', '#FF6B3D'];
+const BODY = '#FAF8F0';
+const MARKS = ['#F2491C', '#F7A21B'];
 const PADS = [
   { fx: 0.04, fy: 0.16, r: 38 },
   { fx: 0.97, fy: 0.2, r: 50 },
@@ -41,12 +42,12 @@ function makeKoi(w, h, minX = 0) {
       x: x - Math.cos(angle) * i * 9,
       y: y - Math.sin(angle) * i * 9,
     })),
-    patches: Array.from({ length: 3 + Math.floor(Math.random() * 3) }, () => ({
-      seg: 1 + Math.floor(Math.random() * 8),
-      off: rand(-0.5, 0.5),
-      size: rand(0.9, 1.6),
-      color: MARKS[Math.floor(Math.random() * MARKS.length)],
-    })),
+    patches: [
+      { seg: 1, off: 0, size: 1.05, color: MARKS[0] },
+      { seg: 3, off: rand(-0.35, 0.35), size: rand(1.4, 1.8), color: MARKS[Math.floor(Math.random() * 2)] },
+      { seg: 5, off: rand(-0.4, 0.4), size: rand(1.0, 1.4), color: MARKS[Math.floor(Math.random() * 2)] },
+      { seg: 7, off: rand(-0.3, 0.3), size: rand(0.8, 1.1), color: MARKS[0] },
+    ],
   };
 }
 
@@ -79,7 +80,7 @@ function drawKoi(ctx, k, time, s) {
     dy /= len;
     const nx = -dy;
     const ny = dx;
-    const wig = Math.sin(time * 3.2 - i * 0.5 + k.phase) * (i / n) * sc * 1.5 * k.swim;
+    const wig = Math.sin(time * 3.2 - i * 0.5 + k.phase) * (i / n) * sc * 1.0 * k.swim;
     pts.push({
       x: k.segs[i].x + nx * wig,
       y: k.segs[i].y + ny * wig,
@@ -113,7 +114,7 @@ function drawKoi(ctx, k, time, s) {
   const by = -t.dy;
   const sway = Math.sin(time * 3.2 - n * 0.5 + k.phase) * sc * 4;
   const at = (back, side) => [t.x + bx * back * sc + t.nx * side, t.y + by * back * sc + t.ny * side];
-  ctx.fillStyle = 'rgba(243, 241, 230, 0.62)';
+  ctx.fillStyle = 'rgba(247, 245, 236, 0.9)';
   ctx.beginPath();
   ctx.moveTo(t.x, t.y);
   ctx.bezierCurveTo(...at(7, 9 * sc), ...at(17, 15 * sc + sway), ...at(26, 8 * sc + sway));
@@ -129,7 +130,7 @@ function drawKoi(ctx, k, time, s) {
     const fl = 17 * sc;
     const cx = base.x + base.nx * side * base.w * 0.85 + Math.cos(a) * fl * 0.5;
     const cy = base.y + base.ny * side * base.w * 0.85 + Math.sin(a) * fl * 0.5;
-    ctx.fillStyle = 'rgba(243, 241, 230, 0.6)';
+    ctx.fillStyle = 'rgba(247, 245, 236, 0.85)';
     ctx.beginPath();
     ctx.ellipse(cx, cy, fl * 0.5, fl * 0.3, a, 0, TAU);
     ctx.fill();
@@ -158,12 +159,12 @@ function drawKoi(ctx, k, time, s) {
   ctx.restore();
 
   // Eyes
-  ctx.fillStyle = '#0A2326';
+  ctx.fillStyle = '#061518';
   [1, -1].forEach((side) => {
     ctx.beginPath();
     ctx.arc(
-      head.x + head.nx * side * head.w * 0.78 + head.dx * head.w * 0.2,
-      head.y + head.ny * side * head.w * 0.78 + head.dy * head.w * 0.2,
+      head.x + head.nx * side * head.w * 0.62 + head.dx * head.w * 0.05,
+      head.y + head.ny * side * head.w * 0.62 + head.dy * head.w * 0.05,
       1.4 * sc,
       0,
       TAU
@@ -185,7 +186,7 @@ function drawPad(ctx, x, y, r, rot) {
 
   ctx.save();
   ctx.translate(x, y);
-  ctx.fillStyle = '#1F5E4D';
+  ctx.fillStyle = '#17483c';
   ctx.strokeStyle = 'rgba(141, 195, 167, 0.35)';
   ctx.lineWidth = 1.2;
   ctx.beginPath();
@@ -272,14 +273,15 @@ export default function Pond({ koi = 5, pads = true, keepClear = 0 }) {
         k.angle += clamp(wrap(desired - k.angle), -turn * dt, turn * dt);
         head.x += Math.cos(k.angle) * k.speed * boost * s * dt;
         head.y += Math.sin(k.angle) * k.speed * boost * s * dt;
+        let prev = k.angle;
         for (let i = 1; i < SEGMENTS; i++) {
           const a = k.segs[i - 1];
           const b = k.segs[i];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          b.x = a.x - (dx / dist) * spacing * k.scale;
-          b.y = a.y - (dy / dist) * spacing * k.scale;
+          const ang = Math.atan2(a.y - b.y, a.x - b.x);
+          const next = prev + clamp(wrap(ang - prev), -MAX_BEND, MAX_BEND);
+          b.x = a.x - Math.cos(next) * spacing * k.scale;
+          b.y = a.y - Math.sin(next) * spacing * k.scale;
+          prev = next;
         }
         k.swim = 0.7 + (k.speed * boost) / 70;
       });
@@ -287,9 +289,7 @@ export default function Pond({ koi = 5, pads = true, keepClear = 0 }) {
 
     const render = (now) => {
       ctx.clearRect(0, 0, w, h);
-      ctx.globalAlpha = 0.92;
       fish.forEach((k) => drawKoi(ctx, k, time, s));
-      ctx.globalAlpha = 1;
       if (pads) {
         PADS.forEach((p, i) => {
           const r = p.r * clamp(s, 0.8, 1.2);

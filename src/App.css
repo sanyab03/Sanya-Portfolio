@@ -6,12 +6,12 @@
    koi / marigold: the two oranges on the fish
 ================================= */
 :root {
-  --abyss: #061719;
-  --deep: #0a2326;
-  --water: #0f3236;
-  --reed: #1d4a49;
-  --reed-bright: #3a7a6e;
-  --jade: #8dc3a7;
+  --abyss: #030d0f;
+  --deep: #061518;
+  --water: #0b2226;
+  --reed: #163638;
+  --reed-bright: #2f6a62;
+  --jade: #82b99d;
   --mist: #e8f0e7;
   --mist-dim: #a9bdb3;
   --koi: #ff6b3d;
@@ -77,6 +77,10 @@ img {
 }
 
 /* Shore line: a wavy edge between dark and light sections */
+.shore path {
+  fill: var(--water);
+}
+
 .shore {
   position: absolute;
   left: 0;

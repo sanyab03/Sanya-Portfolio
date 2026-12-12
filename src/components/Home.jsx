@@ -16,6 +16,7 @@ export default function Home() {
           </a>
 
           <nav className="nav-links" aria-label="Sections">
+            <a href="#about">About</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
@@ -36,8 +37,8 @@ export default function Home() {
             <h1 className="hero-name">Sanya Bansal</h1>
 
             <p className="hero-lede">
-              Software developer building practical web applications and
-              AI-powered products.
+              Software developer and product enthusiast building internal
+              tools and user-facing web applications.
             </p>
 
             <div className="hero-actions">
