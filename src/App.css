@@ -70,11 +70,10 @@ img {
 .section-title {
   margin: 0;
   font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
-  line-height: 0.95;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.05;
   letter-spacing: -0.03em;
-  font-variation-settings: 'wdth' 85;
 }
 
 /* Shore line: a wavy edge between dark and light sections */
@@ -85,6 +84,11 @@ img {
   height: clamp(28px, 4vw, 56px);
   display: block;
   pointer-events: none;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 64px;
 }
 
 .pond {
