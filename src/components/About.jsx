@@ -1,19 +1,6 @@
 import React from 'react';
 import '../styles/About.css';
 
-const education = [
-  {
-    school: 'Vivekananda Institute of Professional Studies, New Delhi',
-    detail: 'B.Tech, CGPA 8.43',
-    years: '2021 to 2025',
-  },
-  {
-    school: "Queen's Convent School, New Delhi",
-    detail: 'CBSE, Class XII',
-    years: '2021',
-  },
-];
-
 export default function About() {
   return (
     <section className="about" id="about">
@@ -21,28 +8,29 @@ export default function About() {
         <h2 className="section-title">About</h2>
 
         <div className="about-body">
-          <p className="about-summary">
-            I'm a software developer at Amdocs who builds internal tools and
-            user-facing web applications. I found usability, documentation and
-            security gaps in a legacy tool and took the initiative to build a
-            better alternative. I'm now looking for an Associate Product
-            Manager role where I can combine technical depth with a focus on
-            user problems.
+          <p className="about-statement">
+            I like finding what's quietly broken in a tool, then building the
+            version people actually want to use.
           </p>
 
-          <h3 className="about-subhead">Education</h3>
-
-          <ul className="education">
-            {education.map((item) => (
-              <li key={item.school}>
-                <div>
-                  <p className="education-school">{item.school}</p>
-                  <p className="education-detail">{item.detail}</p>
-                </div>
-                <p className="education-years">{item.years}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="about-text">
+            <p>
+              At Amdocs I noticed a legacy portal with gaps in usability,
+              documentation and security. So I built its replacement: one
+              place for operational information that about 500 people now use,
+              with proper sign-in, access control and an audit trail.
+            </p>
+            <p>
+              The part I enjoy most is working out what a person is really
+              stuck on before deciding what to build. That's why I'm looking
+              at product roles, where I can pair that instinct with a
+              technical background.
+            </p>
+            <p className="about-aside">
+              Outside work I read, pick up new hobbies, and follow whatever
+              I'm curious about that week.
+            </p>
+          </div>
         </div>
       </div>
     </section>

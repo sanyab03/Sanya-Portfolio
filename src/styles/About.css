@@ -11,60 +11,39 @@
   align-items: start;
 }
 
-.about-summary {
-  max-width: 40ch;
+.about-statement {
+  max-width: 22ch;
   margin: 0;
-  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
-  line-height: 1.45;
-}
-
-.about-subhead {
-  margin: clamp(40px, 5vw, 64px) 0 0;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--reed);
   font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--jade);
+  font-size: clamp(1.7rem, 3.3vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
-.education {
+.about-text {
+  display: grid;
+  gap: 18px;
+  max-width: 52ch;
+  margin-top: clamp(28px, 4vw, 44px);
+  padding-left: 22px;
+  border-left: 2px solid var(--koi);
+}
+
+.about-text p {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.education li {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--reed);
-}
-
-.education p {
-  margin: 0;
-}
-
-.education-detail,
-.education-years {
+  font-size: 1.2rem;
+  line-height: 1.55;
   color: var(--mist-dim);
 }
 
-.education-years {
-  flex: none;
+.about-text .about-aside {
   font-style: italic;
+  color: var(--jade);
 }
 
 @media (max-width: 860px) {
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 520px) {
-  .education li {
-    flex-direction: column;
-    gap: 4px;
   }
 }

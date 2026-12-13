@@ -37,8 +37,10 @@ export default function Home() {
             <h1 className="hero-name">Sanya Bansal</h1>
 
             <p className="hero-lede">
-              Software developer and product enthusiast building internal
-              tools and user-facing web applications.
+              I turn messy problems into tools people actually enjoy using.
+            </p>
+            <p className="hero-role">
+              Software developer and product enthusiast.
             </p>
 
             <div className="hero-actions">
@@ -58,7 +60,7 @@ export default function Home() {
 
           <figure className="hero-portrait">
             <img src={ProfileImage} alt="Sanya Bansal" />
-            <figcaption>Based in New Delhi</figcaption>
+            <figcaption>Based in Gurgaon</figcaption>
           </figure>
         </div>
 
