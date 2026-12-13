@@ -8,15 +8,15 @@ import { useEffect, useRef } from 'react';
 */
 
 const TAU = Math.PI * 2;
-const SEGMENTS = 16;
-const WIDTHS = [6, 9, 10.5, 11, 10.5, 9.5, 8.5, 7.5, 6.5, 5.5, 4.5, 3.6, 2.8, 2.2, 1.8, 1.4];
-const BODY = '#F3F1E6';
-const MARKS = ['#FF6B3D', '#F6B02A', '#FF6B3D'];
+const MAX_BEND = 0.13; // max angle between neighbouring body segments
+const SEGMENTS = 11;
+const WIDTHS = [7.5, 11.5, 14, 15, 14.5, 13, 11, 8.5, 6, 4.2, 3];
+const BODY = '#FAF8F0';
+const MARKS = ['#F2491C', '#F7A21B'];
 const PADS = [
-  { fx: 0.03, fy: 0.15, r: 40 },
-  { fx: 0.97, fy: 0.2, r: 54 },
-  { fx: 0.62, fy: 0.08, r: 30 },
-  { fx: 0.56, fy: 0.72, r: 36 },
+  { fx: 0.04, fy: 0.16, r: 38 },
+  { fx: 0.97, fy: 0.2, r: 50 },
+  { fx: 0.56, fy: 0.74, r: 34 },
 ];
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -27,27 +27,27 @@ const wrap = (a) => {
   return a;
 };
 
-function makeKoi(w, h) {
-  const x = rand(w * 0.1, w * 0.9);
+function makeKoi(w, h, minX = 0) {
+  const x = rand(minX + (w - minX) * 0.15, w * 0.9);
   const y = rand(h * 0.15, h * 0.85);
   const angle = rand(0, TAU);
   return {
     angle,
     wander: 0,
-    speed: rand(34, 52),
+    speed: rand(20, 30),
     phase: rand(0, TAU),
     scale: rand(0.85, 1.15),
     swim: 1,
     segs: Array.from({ length: SEGMENTS }, (_, i) => ({
-      x: x - Math.cos(angle) * i * 8,
-      y: y - Math.sin(angle) * i * 8,
+      x: x - Math.cos(angle) * i * 9,
+      y: y - Math.sin(angle) * i * 9,
     })),
-    patches: Array.from({ length: 3 + Math.floor(Math.random() * 3) }, () => ({
-      seg: 1 + Math.floor(Math.random() * 8),
-      off: rand(-0.5, 0.5),
-      size: rand(0.9, 1.6),
-      color: MARKS[Math.floor(Math.random() * MARKS.length)],
-    })),
+    patches: [
+      { seg: 1, off: 0, size: 1.05, color: MARKS[0] },
+      { seg: 3, off: rand(-0.35, 0.35), size: rand(1.4, 1.8), color: MARKS[Math.floor(Math.random() * 2)] },
+      { seg: 5, off: rand(-0.4, 0.4), size: rand(1.0, 1.4), color: MARKS[Math.floor(Math.random() * 2)] },
+      { seg: 7, off: rand(-0.3, 0.3), size: rand(0.8, 1.1), color: MARKS[0] },
+    ],
   };
 }
 
@@ -80,7 +80,7 @@ function drawKoi(ctx, k, time, s) {
     dy /= len;
     const nx = -dy;
     const ny = dx;
-    const wig = Math.sin(time * 6 - i * 0.55 + k.phase) * (i / n) * sc * 3.4 * k.swim;
+    const wig = Math.sin(time * 3.2 - i * 0.5 + k.phase) * (i / n) * sc * 1.0 * k.swim;
     pts.push({
       x: k.segs[i].x + nx * wig,
       y: k.segs[i].y + ny * wig,
@@ -93,7 +93,7 @@ function drawKoi(ctx, k, time, s) {
   }
 
   const head = pts[0];
-  const outline = [{ x: head.x + head.dx * head.w * 0.95, y: head.y + head.dy * head.w * 0.95 }];
+  const outline = [{ x: head.x + head.dx * head.w * 0.7, y: head.y + head.dy * head.w * 0.7 }];
   pts.forEach((p) => outline.push({ x: p.x + p.nx * p.w, y: p.y + p.ny * p.w }));
   for (let i = n - 1; i >= 0; i--) {
     const p = pts[i];
@@ -112,15 +112,14 @@ function drawKoi(ctx, k, time, s) {
   const t = pts[n - 1];
   const bx = -t.dx;
   const by = -t.dy;
-  const sway = Math.sin(time * 6 - n * 0.55 + k.phase) * sc * 5;
+  const sway = Math.sin(time * 3.2 - n * 0.5 + k.phase) * sc * 4;
   const at = (back, side) => [t.x + bx * back * sc + t.nx * side, t.y + by * back * sc + t.ny * side];
-  ctx.fillStyle = 'rgba(243, 241, 230, 0.55)';
+  ctx.fillStyle = 'rgba(247, 245, 236, 0.9)';
   ctx.beginPath();
   ctx.moveTo(t.x, t.y);
-  ctx.bezierCurveTo(...at(6, 7 * sc), ...at(13, 10 * sc + sway), ...at(20, 5 * sc + sway));
-  ctx.lineTo(...at(15, sway * 0.6));
-  ctx.lineTo(...at(20, -(5 * sc - sway)));
-  ctx.bezierCurveTo(...at(13, -(10 * sc - sway)), ...at(6, -7 * sc), t.x, t.y);
+  ctx.bezierCurveTo(...at(7, 9 * sc), ...at(17, 15 * sc + sway), ...at(26, 8 * sc + sway));
+  ctx.quadraticCurveTo(...at(20, sway * 0.5), ...at(26, -(8 * sc - sway)));
+    ctx.bezierCurveTo(...at(17, -(15 * sc - sway)), ...at(7, -9 * sc), t.x, t.y);
   ctx.fill();
 
   // Pectoral fins
@@ -128,12 +127,12 @@ function drawKoi(ctx, k, time, s) {
   const base = pts[3];
   [1, -1].forEach((side) => {
     const a = heading + side * (2.3 + Math.sin(time * 3 + k.phase + side) * 0.18);
-    const fl = 11 * sc;
+    const fl = 17 * sc;
     const cx = base.x + base.nx * side * base.w * 0.85 + Math.cos(a) * fl * 0.5;
     const cy = base.y + base.ny * side * base.w * 0.85 + Math.sin(a) * fl * 0.5;
-    ctx.fillStyle = 'rgba(243, 241, 230, 0.5)';
+    ctx.fillStyle = 'rgba(247, 245, 236, 0.85)';
     ctx.beginPath();
-    ctx.ellipse(cx, cy, fl * 0.5, fl * 0.22, a, 0, TAU);
+    ctx.ellipse(cx, cy, fl * 0.5, fl * 0.3, a, 0, TAU);
     ctx.fill();
   });
 
@@ -160,12 +159,12 @@ function drawKoi(ctx, k, time, s) {
   ctx.restore();
 
   // Eyes
-  ctx.fillStyle = '#0A2326';
+  ctx.fillStyle = '#061518';
   [1, -1].forEach((side) => {
     ctx.beginPath();
     ctx.arc(
-      head.x + head.nx * side * head.w * 0.78 + head.dx * head.w * 0.2,
-      head.y + head.ny * side * head.w * 0.78 + head.dy * head.w * 0.2,
+      head.x + head.nx * side * head.w * 0.62 + head.dx * head.w * 0.05,
+      head.y + head.ny * side * head.w * 0.62 + head.dy * head.w * 0.05,
       1.4 * sc,
       0,
       TAU
@@ -187,7 +186,7 @@ function drawPad(ctx, x, y, r, rot) {
 
   ctx.save();
   ctx.translate(x, y);
-  ctx.fillStyle = '#1F5E4D';
+  ctx.fillStyle = '#17483c';
   ctx.strokeStyle = 'rgba(141, 195, 167, 0.35)';
   ctx.lineWidth = 1.2;
   ctx.beginPath();
@@ -207,7 +206,7 @@ function drawPad(ctx, x, y, r, rot) {
   ctx.restore();
 }
 
-export default function Pond({ koi = 5, pads = true }) {
+export default function Pond({ koi = 5, pads = true, keepClear = 0 }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -238,7 +237,7 @@ export default function Pond({ koi = 5, pads = true }) {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = w < 600 ? Math.max(2, Math.ceil(koi * 0.6)) : koi;
-      while (fish.length < count) fish.push(makeKoi(w, h));
+      while (fish.length < count) fish.push(makeKoi(w, h, w > 760 ? keepClear * w : 0));
       fish = fish.slice(0, count);
       if (reduce) render(performance.now());
     };
@@ -246,40 +245,43 @@ export default function Pond({ koi = 5, pads = true }) {
     const addRipple = (x, y, max, dur) => ripples.push({ x, y, max, dur, born: performance.now() });
 
     const update = (dt, now) => {
-      const spacing = 8 * s;
+      const spacing = 9 * s;
       const active = now < target.until;
       fish.forEach((k) => {
         const head = k.segs[0];
-        k.wander = clamp(k.wander + rand(-1, 1) * dt * 2, -0.8, 0.8);
+        k.wander = clamp(k.wander + rand(-1, 1) * dt, -0.5, 0.5);
         let desired = k.angle + k.wander;
-        let turn = 1.6;
+        let turn = 0.55;
         let boost = 1;
-        const m = 90 * s;
-        if (head.x < m || head.x > w - m || head.y < m || head.y > h - m) {
-          desired = Math.atan2(h / 2 - head.y, w / 2 - head.x);
-          turn = 2.4;
+        const m = 120 * s;
+        // keepClear: fraction of the width on the left that koi stay out of (desktop only)
+        const minX = w > 760 ? keepClear * w : 0;
+        if (head.x < minX + m || head.x > w - m || head.y < m || head.y > h - m) {
+          desired = Math.atan2(h / 2 - head.y, (minX + w) / 2 - head.x);
+          turn = 0.9;
         } else if (active) {
           const dx = target.x - head.x;
           const dy = target.y - head.y;
           const d = Math.hypot(dx, dy);
           if (d < 520) {
             const ta = Math.atan2(dy, dx);
-            desired = d < 90 * s ? ta + 1.3 : ta;
-            turn = 2.2;
-            boost = 1.3;
+            desired = d < 150 * s ? ta + 0.7 : ta;
+            turn = 0.8;
+            boost = 1.25;
           }
         }
         k.angle += clamp(wrap(desired - k.angle), -turn * dt, turn * dt);
         head.x += Math.cos(k.angle) * k.speed * boost * s * dt;
         head.y += Math.sin(k.angle) * k.speed * boost * s * dt;
+        let prev = k.angle;
         for (let i = 1; i < SEGMENTS; i++) {
           const a = k.segs[i - 1];
           const b = k.segs[i];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          b.x = a.x - (dx / dist) * spacing * k.scale;
-          b.y = a.y - (dy / dist) * spacing * k.scale;
+          const ang = Math.atan2(a.y - b.y, a.x - b.x);
+          const next = prev + clamp(wrap(ang - prev), -MAX_BEND, MAX_BEND);
+          b.x = a.x - Math.cos(next) * spacing * k.scale;
+          b.y = a.y - Math.sin(next) * spacing * k.scale;
+          prev = next;
         }
         k.swim = 0.7 + (k.speed * boost) / 70;
       });
@@ -384,7 +386,7 @@ export default function Pond({ koi = 5, pads = true }) {
       ro.disconnect();
       if (canvas._cleanup) canvas._cleanup();
     };
-  }, [koi, pads]);
+  }, [koi, pads, keepClear]);
 
   return <canvas ref={canvasRef} className="pond" aria-hidden="true" />;
 }

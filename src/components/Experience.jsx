@@ -1,6 +1,5 @@
 import React from 'react';
 import '../styles/Experience.css';
-import { joinList } from '../utils';
 
 import AmdocsLogo from '../assets/amdocs.png';
 import CelestAiLogo from '../assets/celestai.png';
@@ -13,14 +12,13 @@ const experienceData = [
     duration: 'August 2025 to present',
     company: 'Amdocs',
     current: true,
-    description:
-      'Work across debugging, internal tools, and application support, turning reported issues into reproducible problems and actionable fixes.',
     highlights: [
-      'Investigate and reproduce issues using SQL and Linux, helping identify root causes and validate fixes.',
-      'Build and improve React-based internal tools while working with developers to enhance existing workflows.',
-      'Use AI-assisted development and prompt-driven workflows to support troubleshooting, code understanding, and development tasks.',
+      'Identified usability, documentation and security gaps in a legacy portal and took initiative to develop a more maintainable replacement using React and SharePoint.',
+      'Built the internal portal to bring operational information for different customer environments into one place, serving about 500 users.',
+      'Integrated Microsoft SSO, role-based access control (RBAC) and audit logging to strengthen access management and accountability.',
+      'Identified repetitive steps in issue reproduction and developed an MCP integration with Cursor, enabling engineers to trigger the workflow in a few actions.',
+      'Investigated production issues using application logs, Linux and Oracle SQL to trace root causes.',
     ],
-    skills: ['React', 'SQL', 'Linux', 'Java', 'AI-Assisted Development'],
     image: AmdocsLogo,
     darkLogo: true,
   },
@@ -28,15 +26,12 @@ const experienceData = [
     id: 'celesti',
     role: 'Frontend Developer Intern',
     duration: 'Dec 2024 to Feb 2025',
-    company: 'Celesti Ai',
-    description:
-      'Built responsive web experiences across the company website and Music Room platform, translating designs into reusable interfaces.',
+    company: 'Celesti AI',
     highlights: [
-      'Developed responsive interfaces using React, Next.js, and Tailwind CSS.',
-      'Converted Figma designs into reusable and maintainable frontend components.',
-      'Worked with the team to refine interfaces and deliver consistent user-focused experiences.',
+      'Developed 15+ reusable React and Next.js components, improving consistency across product pages.',
+      'Translated design requirements into responsive interfaces, improving usability across screen sizes.',
+      'Integrated REST APIs to enable dynamic content and user interactions.',
     ],
-    skills: ['Tailwind CSS', 'React', 'Next.js', 'JavaScript'],
     image: CelestAiLogo,
   },
   {
@@ -44,14 +39,10 @@ const experienceData = [
     role: 'Frontend Developer Intern',
     duration: 'Apr 2024 to Sep 2024',
     company: 'Educare Grow4tech Technologies',
-    description:
-      'Developed responsive interfaces for web-based rental and e-commerce applications, connecting frontend experiences with real application data.',
     highlights: [
-      'Built responsive interfaces using JavaScript, React, and CSS from design mockups.',
-      'Integrated REST APIs to connect frontend components with application data.',
-      'Collaborated with backend developers to improve usability and create consistent user experiences.',
+      'Built responsive interfaces for a product-based web application, focusing on usability and cross-browser compatibility.',
+      'Improved UI components and integrated REST APIs to support dynamic application functionality.',
     ],
-    skills: ['JavaScript', 'CSS3', 'React', 'REST APIs'],
     image: EducareLogo,
   },
 ];
@@ -63,7 +54,7 @@ export default function Experience() {
         <div className="experience-head">
           <h2 className="section-title">Experience</h2>
           <p className="experience-lede">
-            From frontend internships to building software full time.
+            From frontend internships to building internal tools at Amdocs.
           </p>
         </div>
 
@@ -87,17 +78,12 @@ export default function Experience() {
                 </div>
               </div>
 
-              <p className="role-intro">{exp.description}</p>
-
               <ul className="role-points">
                 {exp.highlights.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
 
-              <p className="role-stack">
-                Worked with {joinList(exp.skills)}.
-              </p>
             </li>
           ))}
         </ol>

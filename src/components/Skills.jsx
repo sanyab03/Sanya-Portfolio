@@ -3,23 +3,31 @@ import '../styles/Skills.css';
 import { joinList } from '../utils';
 
 const skillGroups = [
-  { title: 'Languages', skills: ['Java', 'SQL', 'JavaScript', 'TypeScript'] },
   {
-    title: 'Frontend',
-    skills: ['React', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
+    title: 'Product',
+    skills: ['User Problem Analysis', 'Requirements Analysis', 'Usability Improvement'],
   },
-  { title: 'Databases', skills: ['MySQL', 'Oracle SQL'] },
+  { title: 'Data', skills: ['SQL', 'MySQL', 'Oracle SQL'] },
   {
-    title: 'APIs and AI',
+    title: 'Technical',
     skills: [
+      'Java',
+      'JavaScript',
+      'TypeScript',
+      'React',
+      'Next.js',
+      'HTML',
+      'CSS',
       'REST APIs',
-      'OpenAI API',
-      'Prompt Engineering',
-      'AI-Assisted Development',
+      'SharePoint',
     ],
   },
   {
-    title: 'Developer tools',
+    title: 'AI',
+    skills: ['OpenAI API', 'Prompt Engineering', 'AI-Assisted Development'],
+  },
+  {
+    title: 'Tools',
     skills: ['Git', 'GitHub', 'Linux', 'IntelliJ IDEA', 'VS Code', 'Cursor'],
   },
 ];

@@ -1,0 +1,70 @@
+.about {
+  padding: clamp(56px, 8vw, 110px) 0 0;
+  background: var(--deep);
+  color: var(--mist);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.about-summary {
+  max-width: 40ch;
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.45;
+}
+
+.about-subhead {
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--reed);
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--jade);
+}
+
+.education {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.education li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--reed);
+}
+
+.education p {
+  margin: 0;
+}
+
+.education-detail,
+.education-years {
+  color: var(--mist-dim);
+}
+
+.education-years {
+  flex: none;
+  font-style: italic;
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .education li {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
