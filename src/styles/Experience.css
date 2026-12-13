@@ -19,14 +19,6 @@
   align-self: start;
 }
 
-.experience-lede {
-  max-width: 20ch;
-  margin: 20px 0 0;
-  font-size: 1.2rem;
-  line-height: 1.4;
-  color: var(--mist-dim);
-}
-
 /* The timeline is a real sequence, so a rail and dots are earned here */
 .roles {
   display: grid;

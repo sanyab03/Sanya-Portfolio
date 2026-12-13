@@ -53,9 +53,6 @@ export default function Experience() {
       <div className="wrap experience-grid">
         <div className="experience-head">
           <h2 className="section-title">Experience</h2>
-          <p className="experience-lede">
-            From frontend internships to building internal tools at Amdocs.
-          </p>
         </div>
 
         <ol className="roles">

@@ -17,13 +17,13 @@ export default function Footer() {
       <div className="wrap contact-inner">
         <p className="contact-status">
           <span className="contact-dot" aria-hidden="true" />
-          Open to Associate Product Manager roles
+          Open to product roles
         </p>
 
         <h2 className="contact-title">Have something interesting?</h2>
 
         <p className="contact-text">
-          Whether it's an Associate Product Manager role, a collaboration, or
+          Whether it's a product role, a collaboration, or
           simply an interesting idea, I'd love to hear from you.
         </p>
 
