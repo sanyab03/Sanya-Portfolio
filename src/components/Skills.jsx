@@ -2,7 +2,7 @@
 const GROUPS = [
   ['Interfaces', ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3']],
   ['Behind the screen', ['Python', 'REST APIs', 'SQL', 'MySQL', 'Oracle SQL', 'Linux']],
-  ['AI and tools', ['OpenAI API', 'Prompt engineering', 'AI-assisted coding', 'Git', 'GitHub', 'Cursor', 'VS Code', 'IntelliJ IDEA']],
+  ['AI and tools', ['OpenAI API', 'Prompt engineering', 'AI-assisted coding', 'Git', 'GitHub', 'Cursor', 'VS Code']],
 ];
 
 function Lotus() {
@@ -35,7 +35,7 @@ export default function Skills() {
         </div>
       ))}
       <p className="study">
-        B.Tech, Vivekananda Institute of Professional Studies, 2021 to 2025. CGPA 8.43.
+        B.Tech, Vivekananda Institute of Professional Studies, 2021 to 2025.
       </p>
     </section>
   );
