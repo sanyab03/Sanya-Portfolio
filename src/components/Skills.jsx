@@ -1,64 +1,42 @@
-import React from 'react';
-import '../styles/Skills.css';
-import { joinList } from '../utils';
-
-const skillGroups = [
-  {
-    title: 'Product',
-    skills: ['User Problem Analysis', 'Requirements Analysis', 'Usability Improvement'],
-  },
-  { title: 'Data', skills: ['SQL', 'MySQL', 'Oracle SQL'] },
-  {
-    title: 'Technical',
-    skills: [
-      'Java',
-      'JavaScript',
-      'TypeScript',
-      'React',
-      'Next.js',
-      'HTML',
-      'CSS',
-      'REST APIs',
-      'SharePoint',
-    ],
-  },
-  {
-    title: 'AI',
-    skills: ['OpenAI API', 'Prompt Engineering', 'AI-Assisted Development'],
-  },
-  {
-    title: 'Tools',
-    skills: ['Git', 'GitHub', 'Linux', 'IntelliJ IDEA', 'VS Code', 'Cursor'],
-  },
+// Skills as lily pads floating on the stream. Each group has its own lotus.
+const GROUPS = [
+  ['Interfaces', ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3']],
+  ['Behind the screen', ['Python', 'REST APIs', 'SQL', 'MySQL', 'Oracle SQL', 'Linux']],
+  ['AI and tools', ['OpenAI API', 'Prompt engineering', 'AI-assisted coding', 'Git', 'GitHub', 'Cursor', 'VS Code']],
 ];
+
+function Lotus() {
+  return (
+    <svg className="lotus" viewBox="-30 -30 60 36" aria-hidden="true">
+      {[-70, 70, -36, 36, 0].map((angle) => (
+        <path key={angle} d="M0 0C-11-9-8-20 0-28C8-20 11-9 0 0Z" transform={`rotate(${angle})`} />
+      ))}
+    </svg>
+  );
+}
 
 export default function Skills() {
   return (
-    <section className="skills" id="skills">
-      <svg
-        className="shore shore--from-light"
-        viewBox="0 0 1440 60"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 0H1440V26C1300 52 1180 6 960 30S560 58 360 28 120 8 0 32Z"
-          fill="#e8f0e7"
-        />
-      </svg>
-
-      <div className="wrap skills-grid">
-        <h2 className="section-title">Skills</h2>
-
-        <dl className="skills-list">
-          {skillGroups.map((group) => (
-            <div className="skills-row" key={group.title}>
-              <dt>{group.title}</dt>
-              <dd>{joinList(group.skills)}.</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <section className="skills" id="skills" data-dock>
+      <h2>What I work with</h2>
+      {GROUPS.map(([name, list], g) => (
+        <div className="patch" key={name}>
+          <h3>
+            <Lotus />
+            {name}
+          </h3>
+          <ul>
+            {list.map((skill, i) => (
+              <li key={skill} style={{ '--i': i + g * 3, '--turn': `${150 + ((i * 23 + g * 17) % 60)}deg` }}>
+                <span>{skill}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p className="study">
+        B.Tech, Vivekananda Institute of Professional Studies, 2021 to 2025.
+      </p>
     </section>
   );
 }
